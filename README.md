@@ -1,5 +1,8 @@
 # SnoreStop — Don't mask it. Cancel it.
-An experimental, open-source investigation of selective acoustic snore attenuation. Version 0.1 is a **simulation and microphone analyser only**, not a real-time ANC headset driver. No masking, no microphone monitoring audio, no live anti-noise output.
+An experimental, open-source investigation of selective acoustic snore attenuation. Version 0.2.0 is a **simulation and microphone analyser only**, not a real-time ANC headset driver. No masking, no microphone monitoring audio, no live anti-noise output.
+
+## How to use
+Follow the six large-screen steps: connect headphones, listen before, listen after, place the phone, measure snoring, finish. A separate settings cog contains recording upload, device concepts and advanced simulation controls. Use Next and Back to navigate; the demo can be skipped.
 
 ## Try it
 Open the project's GitHub Pages site (once enabled), or serve the repo locally using `python3 -m http.server 8000` and open http://localhost:8000. Connect AirPods Pro 3 or other headphones normally through the operating system to audition the original and simulated residual at low volume. AirPods ANC can stay on; this is **not** a measurement of their performance or an override of their firmware. Browser microphone input may default to the headset; select built-in input via OS/browser if available. Microphone requires HTTPS or localhost. Stop microphone before playback; audio remains local. Upload only recordings you are allowed to use (first channel, first 20 seconds, max 50 MB).
@@ -11,7 +14,7 @@ A deterministic synthetic snore or imported audio is downsampled to 8 kHz. A sim
 1. Bench prototype: wired, independent low-latency controller (e.g. Teensy-class DSP) and synchronized multichannel interface; one reference microphone near noise source, one speaker and one error microphone at a dummy ear. Measure actual round-trip delay and secondary path before adaptation.
 2. Expand to two speakers and two near-ear error microphones, then investigate flexible headband or pillow arrangements. Flat drivers need enough bass response; fit and head movement will affect results. Design for cable safety and comfort.
 3. Add feedback detection, physical output limiting, watchdog, clipping and fault detection with immediate mute; verify on dummy head and calibrated measurement rig before any supervised listening. Never use the experimental system overnight or near someone's ears before safety validation. Maintain awareness of alarms.
-4. Open hardware parts and wiring only after the interface/channel count and acoustic design are verified. No hardware firmware in v0.1.
+4. Open hardware parts and wiring only after the interface/channel count and acoustic design are verified. No hardware firmware in v0.2.0.
 
 AirPods and other Bluetooth products are listening devices only; real ANC needs access to low-latency microphone and speaker paths. Device presets here provide context, not hardware integration.
 
