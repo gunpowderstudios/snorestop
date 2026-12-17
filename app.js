@@ -29,9 +29,9 @@ function run(){stopAudio();labels();$('simStatus').textContent='Running…';$('r
  }catch(e){$('simStatus').textContent='Simulation failed: '+e.message;}finally{$('run').disabled=$('rerun').disabled=false;}},20);
 }
 for(const id of ['lead','latency','mismatch'])$(id).addEventListener('input',()=>{labels();$('simStatus').textContent='Settings changed — apply & run';});
-const notes={airpods:'Use AirPods with ANC enabled and Adaptive Audio off, if desired. This only plays the simulated before/after clip; system output selection is external to SnoreStop.',headband:'Future wired hardware: near-ear error mics, flat speakers and dedicated DSP. No hardware connected.',open:'Future open firmware: calibrated multichannel audio interface and DSP. No hardware connected.',pillow:'Future pillow rig: speakers and error mics need stable ear geometry. No hardware connected.'};
-$('profile').addEventListener('change',()=>{$('deviceNote').textContent=notes[$('profile').value];});
-$('deviceNote').textContent=notes.airpods;
+const notes={headphones:'Connect your noise-cancelling headphones normally. If available, enable their own noise cancellation. SnoreStop only plays simulated before/after clips; it does not control headphone firmware.',headband:'Future wired hardware: near-ear error mics, flat speakers and dedicated DSP. No hardware connected.',open:'Future open firmware: calibrated multichannel audio interface and DSP. No hardware connected.',pillow:'Future pillow rig: speakers and error mics need stable ear geometry. No hardware connected.'};
+$('profile').addEventListener('change',()=>{$('deviceNote').textContent=(notes[$('profile').value] || notes.headphones);});
+$('deviceNote').textContent=notes.headphones;
 $('run').onclick=$('rerun').onclick=run;
 $('sample').onclick=()=>{importEpoch++;input=D.synthetic();$('upload').value='';$('source').textContent='Source: synthetic snore · 8 seconds · 8 kHz model';run();};
 $('upload').onchange=async()=>{const f=$('upload').files[0];if(!f)return;const epoch=++importEpoch;let ac;
